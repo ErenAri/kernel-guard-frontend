@@ -9,6 +9,7 @@ import Layout from './components/Layout';
 import Home from './pages/Home';
 import Projects from './pages/Projects';
 import ProjectDetails from './pages/ProjectDetails';
+import BpfcompatPage from './pages/bpfcompat/BpfcompatPage';
 import CompletedProjects from './pages/CompletedProjects';
 import CompletedProjectDetails from './pages/CompletedProjectDetails';
 import SecureFrontend from './pages/SecureFrontend';
@@ -20,6 +21,8 @@ import ServiceLandingPage from './pages/ServiceLandingPage';
 import Articles from './pages/Articles';
 import ArticlePage from './pages/ArticlePage';
 import Security from './pages/Security';
+import UpstreamIntegrations from './pages/ecosystem/UpstreamIntegrations';
+import UpstreamIntegrationDetail from './pages/ecosystem/UpstreamIntegrationDetail';
 import Engineering from './pages/Engineering';
 import Status from './pages/Status';
 import Changelog from './pages/Changelog';
@@ -44,6 +47,7 @@ function LocalizedRoutes() {
       <Route path="/" element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="projects" element={<Projects />} />
+        <Route path="projects/bpfcompat" element={<BpfcompatPage />} />
         <Route path="projects/:id" element={<ProjectDetails />} />
         <Route path="completed-projects" element={<CompletedProjects />} />
         <Route path="completed-projects/:id" element={<CompletedProjectDetails />} />
@@ -56,6 +60,8 @@ function LocalizedRoutes() {
         <Route path="articles" element={<Articles />} />
         <Route path="articles/:slug" element={<ArticlePage />} />
         <Route path="security" element={<Security />} />
+        <Route path="ecosystem/upstream-integrations" element={<UpstreamIntegrations />} />
+        <Route path="ecosystem/upstream-integrations/:id" element={<UpstreamIntegrationDetail />} />
         <Route path="engineering" element={<Engineering />} />
         <Route path="status" element={<Status />} />
         <Route path="changelog" element={<Changelog />} />

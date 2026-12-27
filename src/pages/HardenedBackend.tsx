@@ -13,6 +13,7 @@ export default function HardenedBackend() {
         title={`${t.home.features.backend.title} - Kernel Guard`}
         description={t.home.features.backend.desc}
         path="/services/hardened-backend/"
+        alternateLanguages={['en']}
         schema={buildServiceSchema({
           name: t.home.features.backend.title,
           description: t.home.features.backend.desc,

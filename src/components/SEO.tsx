@@ -50,9 +50,7 @@ export default function SEO({
 }: SEOProps) {
   const { language } = useLanguage();
   const location = useLocation();
-  const currentPath = normalizeCanonicalPath(path || location.pathname);
   const siteUrl = normalizeSiteUrl(DEFAULT_SITE_URL);
-  const canonicalUrl = buildCanonicalUrl(siteUrl, currentPath);
   const robotsContent = noIndex
     ? (noFollow ? 'noindex, nofollow' : 'noindex, follow')
     : (noFollow ? 'index, nofollow' : 'index, follow');
@@ -68,6 +66,11 @@ export default function SEO({
   } as const;
   const locale = ogLocales[language];
   const activeAlternateLanguages = alternateLanguages.length > 0 ? alternateLanguages : [language];
+  const defaultLanguage = activeAlternateLanguages.includes('en') ? 'en' : activeAlternateLanguages[0];
+  // A translated page is its own canonical; an untranslated mirror points to the default language.
+  const canonicalLanguage = activeAlternateLanguages.includes(language) ? language : defaultLanguage;
+  const currentPath = normalizeCanonicalPath(localizePath(path || location.pathname, canonicalLanguage));
+  const canonicalUrl = buildCanonicalUrl(siteUrl, currentPath);
   const alternateLocales = activeAlternateLanguages
     .filter((lang) => lang !== language)
     .map((lang) => ogLocales[lang]);
@@ -82,7 +85,6 @@ export default function SEO({
     hrefLang: LANGUAGE_HREFLANGS[lang],
     url: buildCanonicalUrl(siteUrl, normalizeCanonicalPath(localizePath(logicalPath, lang))),
   }));
-  const defaultLanguage = activeAlternateLanguages.includes('en') ? 'en' : activeAlternateLanguages[0];
   const defaultUrl = alternateUrls.find((alternate) => alternate.language === defaultLanguage)?.url ?? canonicalUrl;
 
   // Resolve a relative image path to an absolute URL so social platforms can fetch it.

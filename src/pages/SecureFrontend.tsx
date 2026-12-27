@@ -13,6 +13,7 @@ export default function SecureFrontend() {
         title={`${t.home.features.frontend.title} - Kernel Guard`}
         description={t.home.features.frontend.desc}
         path="/services/secure-frontend/"
+        alternateLanguages={['en']}
         schema={buildServiceSchema({
           name: t.home.features.frontend.title,
           description: t.home.features.frontend.desc,

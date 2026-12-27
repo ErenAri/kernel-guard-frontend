@@ -1,6 +1,6 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { ArrowLeft, ExternalLink, ShieldCheck, User } from 'lucide-react';
-import { completedProjects } from '../data/completedProjects';
+import { completedProjectLanguages, completedProjects } from '../data/completedProjects';
 import { useLanguage } from '../context/LanguageContext';
 import SEO from '../components/SEO';
 import { localizePath } from '../i18n/route';
@@ -28,6 +28,7 @@ export default function CompletedProjectDetails() {
         description={description}
         keywords={`${project.tags.join(', ')}, Kernel Guard, secure web project, case study`}
         path={`/completed-projects/${project.id}/`}
+        alternateLanguages={completedProjectLanguages(project)}
         noIndex={project.accounts.length > 0}
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

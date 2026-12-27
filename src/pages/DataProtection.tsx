@@ -13,6 +13,7 @@ export default function DataProtection() {
         title={`${t.home.features.data.title} - Kernel Guard`}
         description={t.home.features.data.desc}
         path="/services/data-protection/"
+        alternateLanguages={['en']}
         schema={buildServiceSchema({
           name: t.home.features.data.title,
           description: t.home.features.data.desc,
