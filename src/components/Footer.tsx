@@ -69,6 +69,15 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <a
+                  href="https://kervan.kernelguard.net/"
+                  hrefLang="tr"
+                  className="text-gray-400 hover:text-white transition-colors text-sm"
+                >
+                  Kervan
+                </a>
+              </li>
+              <li>
                 <Link
                   to={localizePath('/articles/', language)}
                   onPointerEnter={() => prefetchRoute('articles')}
