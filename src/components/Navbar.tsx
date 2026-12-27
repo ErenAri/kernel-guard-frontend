@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, Globe, Lock, ChevronDown, Check } from 'lucide-react';
+import { Menu, X, Globe, ChevronDown, Check } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { prefetchRoutes, type PrefetchRoute } from '../routes/pageLoaders';
@@ -231,26 +231,12 @@ export default function Navbar() {
 
               <div className="ml-2 flex items-center gap-2">
                 <ThemeToggle />
-                <Link
-                  to="/admin"
-                  className="inline-flex items-center justify-center w-10 h-10 border border-border bg-background text-foreground hover:bg-surface transition-colors focus:outline-none focus:ring-2 focus:ring-primary/50"
-                  title="Admin Login"
-                >
-                  <Lock className="w-5 h-5" />
-                </Link>
               </div>
             </div>
           </div>
 
           <div className="md:hidden flex items-center gap-2">
             <ThemeToggle />
-            <Link
-              to="/admin"
-              className="inline-flex items-center justify-center w-10 h-10 border border-border bg-background text-foreground hover:bg-surface transition-colors focus:outline-none focus:ring-2 focus:ring-primary/50"
-              title="Admin Login"
-            >
-              <Lock className="w-5 h-5" />
-            </Link>
             <LanguageSwitcher language={language} onChange={handleLanguageChange} compact />
             <button
               onClick={() => setIsOpen(!isOpen)}

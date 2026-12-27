@@ -13,6 +13,7 @@ export default function HighPerformance() {
         title={`${t.home.features.performance.title} - Kernel Guard`}
         description={t.home.features.performance.desc}
         path="/services/high-performance/"
+        alternateLanguages={['en']}
         schema={buildServiceSchema({
           name: t.home.features.performance.title,
           description: t.home.features.performance.desc,

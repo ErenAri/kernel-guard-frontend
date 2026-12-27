@@ -1,6 +1,6 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { ArrowLeft, Github, ExternalLink, Terminal, Target, GitMerge } from 'lucide-react';
-import { projects } from '../data/projects';
+import { projectLanguages, projects } from '../data/projects';
 import { useLanguage } from '../context/LanguageContext';
 import SEO from '../components/SEO';
 import { buildSoftwareSourceCodeSchema } from '../lib/schema';
@@ -38,6 +38,7 @@ export default function ProjectDetails() {
         title={`${project.title} - Kernel Guard`}
         description={description}
         path={`/projects/${project.id}/`}
+        alternateLanguages={projectLanguages(project)}
         schema={buildSoftwareSourceCodeSchema({
           name: project.title,
           description,

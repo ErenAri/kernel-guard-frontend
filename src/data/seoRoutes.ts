@@ -1,5 +1,5 @@
-import { completedProjects } from './completedProjects';
-import { projects } from './projects';
+import { completedProjectLanguages, completedProjects } from './completedProjects';
+import { projectLanguages, projects } from './projects';
 import { articleSlugs } from './articles';
 import { growthServiceSlugs } from './growthServices';
 import { LANGUAGE_HREFLANGS, SUPPORTED_LANGUAGES, localizePath } from '../i18n/route';
@@ -72,8 +72,30 @@ const baseSitemapExcludedRouteSet = new Set<string>([
   '/cookies',
 ]);
 
+/** Service pages whose body is still English in every language; their mirrors point to the English URL. */
+const englishOnlyRoutes = [
+  '/services/secure-frontend',
+  '/services/hardened-backend',
+  '/services/data-protection',
+  '/services/high-performance',
+];
+
+const routeLanguages = new Map<string, readonly Language[]>([
+  ...englishOnlyRoutes.map((route) => [route, ['en']] as [string, Language[]]),
+  ...projects
+    .filter((project) => project.id !== 'bpfcompat') // its own page is translated separately
+    .map((project) => [`/projects/${project.id}`, projectLanguages(project)] as [string, Language[]]),
+  ...completedProjects.map(
+    (project) => [`/completed-projects/${project.id}`, completedProjectLanguages(project)] as [string, Language[]],
+  ),
+]);
+
+const untranslatedMirrors = Array.from(routeLanguages).flatMap(([route, languages]) =>
+  SUPPORTED_LANGUAGES.filter((language) => !languages.includes(language)).map((language) => localizePath(route, language)),
+);
+
 const nonIndexableRouteSet = mirrorRouteSet(baseNonIndexableRouteSet);
-const sitemapExcludedRouteSet = mirrorRouteSet(baseSitemapExcludedRouteSet);
+const sitemapExcludedRouteSet = new Set([...mirrorRouteSet(baseSitemapExcludedRouteSet), ...untranslatedMirrors]);
 
 export const prerenderRoutes = Array.from(new Set(withLanguageMirrors(baseRoutes))).sort((a, b) => a.localeCompare(b));
 

@@ -1,5 +1,6 @@
 import completedProjectsData from './completedProjects.json';
 import type { Language } from '../context/LanguageContext';
+import { translatedLanguages } from '../i18n/text';
 
 export type LocalizedTextMap = Partial<Record<Language, string>> & {
   en: string;
@@ -24,3 +25,6 @@ export interface CompletedProject {
 }
 
 export const completedProjects: CompletedProject[] = completedProjectsData.items as CompletedProject[];
+
+export const completedProjectLanguages = (project: CompletedProject): Language[] =>
+  translatedLanguages(project.description, project.longDescription);
